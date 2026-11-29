@@ -257,6 +257,7 @@ main {
 
 .hero {
   position: relative;
+  isolation: isolate;
   min-height: 100svh;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
@@ -270,9 +271,9 @@ main {
   position: absolute;
   inset: 0;
   z-index: -2;
-  opacity: 0.16;
-  filter: blur(16px) saturate(1.1);
-  transform: scale(1.12);
+  opacity: 0.28;
+  filter: blur(9px) saturate(1.18);
+  transform: scale(1.08);
 }
 
 .hero-bg img,
@@ -281,6 +282,32 @@ main {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.hero .matcha-fluid-backdrop {
+  z-index: -1;
+  background: transparent;
+  opacity: 0.46;
+}
+
+.hero .matcha-fluid-fallback {
+  background:
+    radial-gradient(ellipse at 20% 25%, rgba(168, 190, 132, 0.9), transparent 38%),
+    radial-gradient(ellipse at 75% 72%, rgba(252, 230, 236, 0.88), transparent 42%),
+    radial-gradient(ellipse at 54% 48%, rgba(255, 248, 239, 0.64), transparent 46%);
+  mix-blend-mode: multiply;
+}
+
+.hero .matcha-fluid-backdrop[data-flavor="berry"] .matcha-fluid-fallback {
+  background:
+    radial-gradient(ellipse at 20% 25%, rgba(245, 198, 214, 0.9), transparent 38%),
+    radial-gradient(ellipse at 75% 72%, rgba(168, 190, 132, 0.66), transparent 42%);
+}
+
+.hero .matcha-fluid-backdrop[data-flavor="ube"] .matcha-fluid-fallback {
+  background:
+    radial-gradient(ellipse at 20% 25%, rgba(198, 164, 219, 0.82), transparent 38%),
+    radial-gradient(ellipse at 75% 72%, rgba(255, 248, 239, 0.8), transparent 42%);
 }
 
 .hero::after {
@@ -293,6 +320,8 @@ main {
 }
 
 .hero-copy {
+  position: relative;
+  z-index: 1;
   max-width: 760px;
 }
 
@@ -401,6 +430,7 @@ h1 {
 
 .hero-phone {
   position: relative;
+  z-index: 1;
   aspect-ratio: 9 / 16;
   width: min(360px, 80vw);
   justify-self: center;

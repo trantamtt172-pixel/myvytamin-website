@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { LazyMatchaFluid } from "@/components/sections/LazyMatchaFluid";
 import { media } from "@/data/media";
 import { matchaProducts } from "@/data/products";
 import { type Locale, text } from "@/data/locale";
@@ -30,7 +29,6 @@ export function MatchaProducts({ locale = "de" }: { locale?: Locale }) {
       id="matcha"
       data-flavor={activeFlavor.accent}
     >
-      <LazyMatchaFluid flavor={activeFlavor.accent} />
       <div className="matcha-content">
         <SectionHeading
           eyebrow="FIND YOUR FLAVOR"
@@ -58,7 +56,10 @@ export function MatchaProducts({ locale = "de" }: { locale?: Locale }) {
                   type="button"
                   className={"product-card " + item.accent + (active ? " is-active" : "")}
                   aria-pressed={active}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => {
+                    setActiveIndex(index);
+                    window.dispatchEvent(new CustomEvent("myvytamin:flavorchange", { detail: item.accent }));
+                  }}
                 >
                   <span>{item.taste}</span>
                   <h3>{item.name}</h3>

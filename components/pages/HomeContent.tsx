@@ -16,12 +16,12 @@ export function HomeContent({ locale }: { locale: Locale }) {
       {locale === "de" ? <IntroExperience /> : null}
       <Navigation locale={locale} />
       <main>
-        <AmazonFavorites locale={locale} />
         <HeroSection locale={locale} />
-        <PopupEventSection locale={locale} />
         <MatchaProducts locale={locale} />
+        <PopupEventSection locale={locale} />
         <CookieProducts locale={locale} />
         <HomemadeStory locale={locale} />
+        <AmazonFavorites locale={locale} />
         <CateringSection locale={locale} />
       </main>
       <Footer locale={locale} />
