@@ -16,7 +16,7 @@ export function IntroExperience() {
     const frame = window.requestAnimationFrame(() => {
       const force = shouldForceIntro(window.location.search);
       setDebug(shouldDebugIntro(window.location.search));
-      setShow(force || sessionStorage.getItem(INTRO_STORAGE_KEY) !== "1");
+      setShow(force);
     });
 
     return () => window.cancelAnimationFrame(frame);

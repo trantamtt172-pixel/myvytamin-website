@@ -4,6 +4,7 @@ import { VideoText } from "@/components/ui/VideoText";
 import { event } from "@/data/event";
 import { media } from "@/data/media";
 import { type Locale, text } from "@/data/locale";
+import { LazyMatchaFluid } from "@/components/sections/LazyMatchaFluid";
 
 export function HeroSection({ locale = "de" }: { locale?: Locale }) {
   return (
@@ -16,6 +17,7 @@ export function HeroSection({ locale = "de" }: { locale?: Locale }) {
           priority
         />
       </div>
+      <LazyMatchaFluid flavor="classic" />
       <div className="hero-copy">
         <p className="eyebrow">MYVYTAMIN / MATCHA & MORE</p>
         <VideoText

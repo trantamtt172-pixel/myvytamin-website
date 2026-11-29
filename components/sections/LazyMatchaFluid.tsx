@@ -11,6 +11,16 @@ const AmbientMatchaFluid = dynamic(
 export function LazyMatchaFluid({ flavor }: { flavor: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
+  const [activeFlavor, setActiveFlavor] = useState(flavor);
+
+  useEffect(() => {
+    const onFlavorChange = (event: Event) => {
+      const nextFlavor = (event as CustomEvent<string>).detail;
+      if (nextFlavor) setActiveFlavor(nextFlavor);
+    };
+    window.addEventListener("myvytamin:flavorchange", onFlavorChange);
+    return () => window.removeEventListener("myvytamin:flavorchange", onFlavorChange);
+  }, []);
 
   useEffect(() => {
     const element = ref.current;
@@ -29,7 +39,7 @@ export function LazyMatchaFluid({ flavor }: { flavor: string }) {
   }, []);
 
   return (
-    <div className="matcha-fluid-backdrop" data-flavor={flavor} aria-hidden="true" ref={ref}>
+    <div className="matcha-fluid-backdrop" data-flavor={activeFlavor} aria-hidden="true" ref={ref}>
       <div className="matcha-fluid-fallback" />
       {shouldLoad ? <AmbientMatchaFluid /> : null}
     </div>
