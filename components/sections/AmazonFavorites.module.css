@@ -179,3 +179,82 @@
   .link { padding-top: 9px; font-size: .81rem; }
 }
 
+
+/* Nami's featured card gets a subtle, cursor-following foil rather than a heavy canvas effect. */
+.featured[data-premium="nami"] {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(184, 140, 66, 0.32);
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.94), rgba(251, 243, 226, 0.92));
+  transform-style: preserve-3d;
+  transition: transform 240ms ease, box-shadow 260ms ease, border-color 260ms ease;
+  will-change: transform;
+}
+
+.featured[data-premium="nami"]::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at var(--foil-x, 50%) var(--foil-y, 50%), rgba(255, 246, 208, 0.7), transparent 34%),
+    linear-gradient(118deg, transparent 18%, rgba(255, 255, 255, 0.36) 42%, rgba(226, 191, 189, 0.2) 56%, transparent 78%);
+  content: "";
+  opacity: 0.66;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+.featured[data-premium="nami"] .image {
+  z-index: 1;
+  background: linear-gradient(145deg, #fffdf8, #fbf3e6);
+}
+
+.featured[data-premium="nami"] .copy {
+  position: relative;
+  z-index: 3;
+}
+
+.discountCopy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  margin-left: auto;
+  padding: 6px 10px;
+  border: 1px solid rgba(87, 98, 35, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--forest-900);
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.discountCopy:hover {
+  transform: translateY(-1px);
+  background: #fff;
+}
+
+@media (max-width: 560px) {
+  .discountCopy {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (hover: none) {
+  .featured[data-premium="nami"]:active::before {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured[data-premium="nami"],
+  .discountCopy {
+    transition: none;
+    will-change: auto;
+  }
+}
+

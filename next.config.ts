@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { wgslTurbopackRule } from "@vgpu/wgsl/next";
 
 const nextConfig: NextConfig = {
   images: {
@@ -27,6 +28,7 @@ const nextConfig: NextConfig = {
   },
   turbopack: {
     root: __dirname,
+    rules: { "*.wgsl": wgslTurbopackRule({ minify: true }) },
   },
   async headers() {
     return [

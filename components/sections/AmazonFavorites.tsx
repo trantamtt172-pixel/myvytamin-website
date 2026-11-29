@@ -4,6 +4,7 @@ import { affiliateProducts } from "@/data/products";
 import { type Locale, text } from "@/data/locale";
 import { FloatingMatchaParticles } from "@/components/ui/FloatingMatchaParticles";
 import styles from "./AmazonFavorites.module.css";
+import { NamiAffiliateCard } from "./NamiAffiliateCard";
 
 export function AmazonFavorites({ locale = "de" }: { locale?: Locale }) {
   return (
@@ -32,22 +33,23 @@ export function AmazonFavorites({ locale = "de" }: { locale?: Locale }) {
       </div>
 
       <div className={styles.grid}>
-        {affiliateProducts.map((item, index) => (
-          <article className={`${styles.card} ${index === 0 ? styles.featured : ""}`} key={item.href}>
+        {affiliateProducts.map((item, index) => index === 0 ? (
+          <NamiAffiliateCard
+            key={item.href}
+            item={item}
+            locale={locale}
+            name={locale === "en" ? englishAffiliateNames[0] : item.name}
+            description={locale === "en" ? englishAffiliateCopy[0] : item.copy}
+          />
+        ) : (
+          <article className={styles.card} key={item.href}>
             <div className={styles.image}>
               <Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 720px) 100vw, 360px" />
             </div>
             <div className={styles.copy}>
-              <span>{index === 0 ? text(locale, "EXKLUSIVER VORTEIL", "EXCLUSIVE PERK") : "MYVYTAMIN PICK"}</span>
+              <span>MYVYTAMIN PICK</span>
               <h3>{locale === "en" ? englishAffiliateNames[index] ?? item.name : item.name}</h3>
               <p>{locale === "en" ? englishAffiliateCopy[index] ?? item.copy : item.copy}</p>
-              {index === 0 && (
-                <div className={styles.discountCode} aria-label={text(locale, "Rabattcode SILVIA15 für 15 Prozent auf die erste Bestellung", "Discount code SILVIA15 for 15 percent off your first order")}>
-                  <span>{text(locale, "DEIN CODE", "YOUR CODE")}</span>
-                  <strong>SILVIA15</strong>
-                  <em>{text(locale, "15 % auf die erste Bestellung", "15% off your first order")}</em>
-                </div>
-              )}
               <a className={styles.link} href={item.href} target="_blank" rel="sponsored noopener noreferrer">
                 {text(locale, "Ansehen", "View")} <span aria-hidden="true">↗</span>
               </a>
@@ -56,7 +58,7 @@ export function AmazonFavorites({ locale = "de" }: { locale?: Locale }) {
         ))}
       </div>
 
-      <p className={styles.disclosure}>{text(locale, "Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Einzelne Empfehlungen führen direkt zu ausgewählten Marken.", "As an Amazon Associate I earn from qualifying purchases. Some recommendations link directly to selected brands.")}</p>
+            <p className={styles.disclosure}>{text(locale, "Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Einzelne Empfehlungen führen direkt zu ausgewählten Marken.", "As an Amazon Associate I earn from qualifying purchases. Some recommendations link directly to selected brands.")}</p>
     </section>
   );
 }
