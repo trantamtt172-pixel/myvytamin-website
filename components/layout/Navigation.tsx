@@ -39,4 +39,26 @@ export function Navigation({ locale = "de" }: { locale?: Locale }) {
         onClick={() => setMobileOpen((open) => !open)}
       >
         <span />
-    ¶»§q«^
+        <span />
+      </button>
+      <nav id="primary-navigation" className={mobileOpen ? "nav-open" : ""} aria-label={text(locale, "Hauptnavigation", "Main navigation")}>
+        {links.map(([label, href]) => (
+          <a key={href} href={localePath(locale, href)} onClick={closeMenu}>
+            {label}
+          </a>
+        ))}
+        <a className="mobile-nav-cta" href={localePath(locale, "/#anfrage")} onClick={closeMenu}>
+          {text(locale, "Anfragen", "Enquire")}
+        </a>
+      </nav>
+      <div className="nav-actions">
+        <div className="language-switch" aria-label={text(locale, "Sprache auswÃ¤hlen", "Choose language")}>
+          <Link className={locale === "de" ? "active" : ""} href="/" onClick={closeMenu}>DE</Link>
+          <Link className={locale === "en" ? "active" : ""} href="/en" onClick={closeMenu}>EN</Link>
+        </div>
+        <Button href="/#anfrage" variant="primary">{text(locale, "Anfragen", "Enquire")}</Button>
+      </div>
+    </header>
+  );
+}
+

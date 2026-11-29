@@ -39,4 +39,10 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
   let ubeWeight = clamp(params.flavor - 1.0, 0.0, 1.0);
   var flavorColor = mix(matchaColor, berryColor, berryWeight);
   flavorColor = mix(flavorColor, ubeColor, ubeWeight);
-  var color = mix(creamColor, flavorColor, green * 0.76);¶»§q«^
+  var color = mix(creamColor, flavorColor, green * 0.76);
+  color = mix(color, deepMatcha, ribbon * 0.28);
+  let blush = smoothstep(0.52, 0.9, sin(p.y * 3.5 + p.x * 4.0 - t * 0.4)) * 0.15;
+  color = mix(color, sakura, blush * (1.0 - green));
+  return vec4f(color, 1.0);
+}
+

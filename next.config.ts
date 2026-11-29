@@ -63,4 +63,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfi¶»§q«^
+export default nextConfig;
