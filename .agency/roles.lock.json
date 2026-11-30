@@ -1,0 +1,126 @@
+{
+  "repository": "msitarzewski/agency-agents",
+  "revision": "8ae6164602c95ca78828b148b9052460ee426885",
+  "converter": "scripts/convert.sh --tool codex",
+  "roles": [
+    {
+      "name": "Brand Guardian",
+      "source": "design/design-brand-guardian.md",
+      "source_blob": "c6c6feda374146d84c46087e6707994d1f17ef5c",
+      "file": ".codex/agents/brand-guardian.toml",
+      "sha256": "7766abc3144cc89d7a2f30d4aa71870d70a8f1dca381420767414cdd7ad314f6"
+    },
+    {
+      "name": "Code Reviewer",
+      "source": "engineering/engineering-code-reviewer.md",
+      "source_blob": "fb93291f4b94a8d5687aa1cc0d05741c3352dd22",
+      "file": ".codex/agents/code-reviewer.toml",
+      "sha256": "40e32a1188bb51af8bc5bdfa69341510e8f9c2d331d3ed6b53f25b71c052eeaf"
+    },
+    {
+      "name": "DevOps Automator",
+      "source": "engineering/engineering-devops-automator.md",
+      "source_blob": "7fc31412e10eb5985e79cc3581ee1e42b5b6a7de",
+      "file": ".codex/agents/devops-automator.toml",
+      "sha256": "dddcbe76a689923b5002df19ade66787b1400a0aa2ab20aac0b73ef60184e852"
+    },
+    {
+      "name": "Experiment Tracker",
+      "source": "project-management/project-management-experiment-tracker.md",
+      "source_blob": "e2690da9fd4ee656bf2417e71e638c6142475d16",
+      "file": ".codex/agents/experiment-tracker.toml",
+      "sha256": "5e55b75e87688bb6825437fc23ecc61306e8bea05575391ce47f26c3b1090640"
+    },
+    {
+      "name": "Frontend Developer",
+      "source": "engineering/engineering-frontend-developer.md",
+      "source_blob": "7fc1a355bf6cc53b5f2b8b58db52ae2860fc0616",
+      "file": ".codex/agents/frontend-developer.toml",
+      "sha256": "b1c9236fecd14495f5f54462e029ce11c170ec6cd6e9d8fe16abdd501ccdc9ff"
+    },
+    {
+      "name": "Performance Benchmarker",
+      "source": "testing/testing-performance-benchmarker.md",
+      "source_blob": "9bdff4c3fd34595dec284a6566b1fa996fd11a31",
+      "file": ".codex/agents/performance-benchmarker.toml",
+      "sha256": "d4be32a48419efaeacd69a2e9d71f7b2c931b0be6c9ea2bdc769b6aa393ca362"
+    },
+    {
+      "name": "Product Manager",
+      "source": "product/product-manager.md",
+      "source_blob": "6a617be2dbf1a1321b23b0b40e693041a1178cbe",
+      "file": ".codex/agents/product-manager.toml",
+      "sha256": "e2e08d900c4ae7f6191d234a6ff4c980a38d8d92fbd7209252f7f8666b5711f8"
+    },
+    {
+      "name": "Research Synthesist",
+      "source": "research/research-synthesist.md",
+      "source_blob": "ff5741421e8cdbc953a930f9b54aff78f3715677",
+      "file": ".codex/agents/research-synthesist.toml",
+      "sha256": "95640c34667b5bc3f482e93c35b25aab7683057169b3c78a010bb1cd6cbfcdb1"
+    },
+    {
+      "name": "Senior Developer",
+      "source": "engineering/engineering-senior-developer.md",
+      "source_blob": "5e31edee0f69fb0a47c008d43997b5dc895e610b",
+      "file": ".codex/agents/senior-developer.toml",
+      "sha256": "7004a73245783536f51dbb2646ba36c36780bbfc720fc836a6384e317e9797ba"
+    },
+    {
+      "name": "Senior Project Manager",
+      "source": "project-management/project-manager-senior.md",
+      "source_blob": "52bb3a7012fb249e30a2d2f6ae3ed3287e6024d1",
+      "file": ".codex/agents/senior-project-manager.toml",
+      "sha256": "e145c0a56cac4d85411502aaf14ac517393832806181eae140aee3a4c3d256e8"
+    },
+    {
+      "name": "Software Architect",
+      "source": "engineering/engineering-software-architect.md",
+      "source_blob": "1a69148c99b2c170e36e035a0c7a341e98e634e9",
+      "file": ".codex/agents/software-architect.toml",
+      "sha256": "dec3e4de3fdbac219d2d1420be7c40fd98fdd241b887ee74fcbde80e5ffdcd2a"
+    },
+    {
+      "name": "Statistician",
+      "source": "academic/academic-statistician.md",
+      "source_blob": "f06e3a98781339b15daa525f43fa9e28f983e621",
+      "file": ".codex/agents/statistician.toml",
+      "sha256": "b7ae9856fc5ff88e09cd2bf35a9e368eb7fd22ff9ad4625b5c17e7e29f6fdee8"
+    },
+    {
+      "name": "Technical Artist",
+      "source": "game-development/technical-artist.md",
+      "source_blob": "d47b0f3bbb088c5cf62f8fa2de95a5fd5a43bd9a",
+      "file": ".codex/agents/technical-artist.toml",
+      "sha256": "d2e59cb08f342a33a274731d2195855b14ac32a7194d148ee7b1dfd04af31740"
+    },
+    {
+      "name": "Test Automation Engineer",
+      "source": "testing/testing-test-automation-engineer.md",
+      "source_blob": "59650291b60ed280f8f5d5da69f15fec2aea3dca",
+      "file": ".codex/agents/test-automation-engineer.toml",
+      "sha256": "cdaaf61b261ed4ae80b2392a438beb7276f748f22c50cacfba496d4e4344664f"
+    },
+    {
+      "name": "UI Designer",
+      "source": "design/design-ui-designer.md",
+      "source_blob": "6744e81bf2d64a4b22881eace74d8438045dca6e",
+      "file": ".codex/agents/ui-designer.toml",
+      "sha256": "3cdf149facb7059f1f4ef9a9900c87b0c24d905d20c207e35b1d59e65ce60c81"
+    },
+    {
+      "name": "UI Finish-Gate Reviewer",
+      "source": "design/design-ui-finish-gate-reviewer.md",
+      "source_blob": "cefcf1a9787c6d5735b740f348b2b73a282cc439",
+      "file": ".codex/agents/ui-finish-gate-reviewer.toml",
+      "sha256": "64537184f826d7577af0bbc7b4898f4148f27e96d800185c2706ce944c45168f"
+    },
+    {
+      "name": "UX Architect",
+      "source": "design/design-ux-architect.md",
+      "source_blob": "27a951fd63ef3981f54a3e35c64666e86ea901db",
+      "file": ".codex/agents/ux-architect.toml",
+      "sha256": "2ad267f1c610c170abe6d00dc0609170ef6baf2a87642419b43b434ce131285b"
+    }
+  ]
+}
