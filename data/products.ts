@@ -102,6 +102,13 @@ export const affiliateProducts = [
     href: "https://www.amazon.de/dp/B0GR1PXN11?tag=myvytamin0d-21&linkCode=ml1&linkId=8bf4279d3dad851b09cb9855a0e3f412",
   },
   {
+    name: "RitualGlow Matcha-Gläser · 4er-Set",
+    copy: "Vier 500-ml-Gläser aus Borosilikatglas mit Strohhalmen für Iced Matcha und Iced Coffee.",
+    image: "/assets/images/favorites/ritualglow-matcha-glaeser.svg",
+    imageAlt: "Illustration von vier Trinkgläsern mit Strohhalmen",
+    href: "https://link.amazon/B0bcODVQc",
+  },
+  {
     name: "Sakura Matcha Tea Set",
     copy: "Keramik-Set mit Bambusbesen und Zubehör für deine Matcha-Zubereitung.",
     image: "/assets/images/favorites/zecnaud-matcha-set.svg",
